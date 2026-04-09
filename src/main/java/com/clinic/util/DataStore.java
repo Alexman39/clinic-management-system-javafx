@@ -61,31 +61,41 @@ public class DataStore {
      * Load order: doctors -> patients -> schedules -> appointments
      */
     public void loadAllData() {
-        doctors.setAll(doctorRepository.findAll());
-        patients.setAll(patientRepository.findAll());
+        try {
+            doctors.setAll(doctorRepository.findAll());
+            patients.setAll(patientRepository.findAll());
 
-        schedules.clear();
-        schedules.addAll(scheduleRepository.findAll());
+            schedules.clear();
+            schedules.addAll(scheduleRepository.findAll());
 
-        appointments.setAll(appointmentRepository.findAll());
+            appointments.setAll(appointmentRepository.findAll());
 
-        System.out.println("Data loaded successfully.");
-        System.out.println("Doctors: " + doctors.size());
-        System.out.println("Patients: " + patients.size());
-        System.out.println("Schedules: " + schedules.size());
-        System.out.println("Appointments: " + appointments.size());
+            System.out.println("Data loaded successfully.");
+            System.out.println("Doctors: " + doctors.size());
+            System.out.println("Patients: " + patients.size());
+            System.out.println("Schedules: " + schedules.size());
+            System.out.println("Appointments: " + appointments.size());
+        } catch (Exception e) {
+            System.out.println("Unexpected error while loading data: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     /**
      * Saves all in-memory data back to CSV files.
      */
     public void saveAllData() {
-        doctorRepository.saveAll(doctors);
-        patientRepository.saveAll(patients);
-        scheduleRepository.saveAll(schedules);
-        appointmentRepository.saveAll(appointments);
+        try {
+            doctorRepository.saveAll(doctors);
+            patientRepository.saveAll(patients);
+            scheduleRepository.saveAll(schedules);
+            appointmentRepository.saveAll(appointments);
 
-        System.out.println("Data saved successfully.");
+            System.out.println("Data saved successfully.");
+        } catch (Exception e) {
+            System.out.println("Unexpected error while saving data: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public ObservableList<Doctor> getDoctors() {

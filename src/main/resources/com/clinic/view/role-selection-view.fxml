@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clinic.controller.RoleSelectionController"
+      alignment="CENTER"
+      spacing="20"
+      styleClass="role-selection-root">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Clinic Management System" styleClass="app-title"/>
+    <Label text="Select your role" styleClass="subtitle"/>
+
+    <Button text="Staff / Admin"
+            styleClass="primary-role-button"
+            onAction="#handleStaffLogin"/>
+
+    <Button text="Doctor"
+            styleClass="secondary-role-button"
+            onAction="#handleDoctorLogin"/>
+</VBox>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.clinic.controller.ScheduleController"
+            styleClass="screen-container">
+
+    <top>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Schedules" styleClass="screen-title"/>
+
+            <HBox spacing="10">
+                <Label text="Doctor:"/>
+                <ComboBox fx:id="doctorComboBox" prefWidth="300"/>
+
+                <Button text="Add Working Day"
+                        styleClass="primary-action-button"
+                        onAction="#handleAddSchedule"/>
+
+                <Button text="Edit Selected"
+                        onAction="#handleEditSchedule"/>
+
+                <Button text="Remove Selected"
+                        onAction="#handleRemoveSchedule"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="scheduleTable">
+            <columns>
+                <TableColumn fx:id="dayColumn" text="Day"/>
+                <TableColumn fx:id="startTimeColumn" text="Start Time"/>
+                <TableColumn fx:id="endTimeColumn" text="End Time"/>
+                <TableColumn fx:id="slotDurationColumn" text="Slot Duration (min)"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
