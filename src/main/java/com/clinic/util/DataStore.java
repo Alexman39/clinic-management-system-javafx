@@ -130,4 +130,19 @@ public class DataStore {
                 .orElse(null);
     }
 
+    /**
+     * Finds a doctor schedule for a specific doctor and day.
+     *
+     * @param doctorId the doctor ID
+     * @param dayOfWeek the day of week
+     * @return the matching schedule, or null if none exists
+     */
+    public DoctorSchedule findSchedule(String doctorId, java.time.DayOfWeek dayOfWeek) {
+        return schedules.stream()
+                .filter(schedule -> schedule.getDoctorId().equals(doctorId)
+                        && schedule.getDayOfWeek().equals(dayOfWeek))
+                .findFirst()
+                .orElse(null);
+    }
+
 }
