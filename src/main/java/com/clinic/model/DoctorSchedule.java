@@ -24,23 +24,40 @@ public class DoctorSchedule {
         this.endTime = endTime;
     }
 
-    // Getters and Setters
+    public String getDoctorId() {
+        return doctorId;
+    }
 
-    public String getDoctorId() { return doctorId; }
-    public void setDoctorId(String doctorId) { this.doctorId = doctorId; }
+    public void setDoctorId(String doctorId) {
+        this.doctorId = doctorId;
+    }
 
-    public DayOfWeek getDayOfWeek() { return dayOfWeek; }
+    public DayOfWeek getDayOfWeek() {
+        return dayOfWeek;
+    }
+
     public void setDayOfWeek(DayOfWeek dayOfWeek) {
         this.dayOfWeek = dayOfWeek;
     }
 
-    public LocalTime getStartTime() { return startTime; }
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
     public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
 
-    public LocalTime getEndTime() { return endTime; }
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
     public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
+    }
+
+    @Override
+    public String toString() {
+        return dayOfWeek + " " + startTime + "-" + endTime;
     }
 }
