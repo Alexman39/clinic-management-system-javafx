@@ -1,5 +1,6 @@
 package com.clinic;
 
+import com.clinic.util.DataStore;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -11,8 +12,15 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
+    /**
+     * Starts the JavaFX application.
+     *
+     * @param stage the primary stage
+     */
     @Override
     public void start(Stage stage) {
+        DataStore.getInstance().loadAllData();
+
         Label label = new Label("Clinic Management System");
         StackPane root = new StackPane(label);
 
@@ -23,6 +31,11 @@ public class Main extends Application {
         stage.show();
     }
 
+    /**
+     * Main method that launches the JavaFX application.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         launch(args);
     }

@@ -1,0 +1,2 @@
+id;patientId;doctorId;date;startTime;endTime;status;notes;createdAt
+A001;P001;D001;2026-04-10;09:00;09:30;SCHEDULED;Initial visit;2026-04-09T15:00
